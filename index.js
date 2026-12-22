@@ -1,9 +1,9 @@
 const express = require("express");
-const path = require("path")
+const path = require("path");
 const app = express();
 
 app.use(express.urlencoded({ extended: false }));
-app.use(express.static(path.join(__dirname,"public")))
+app.use(express.static(path.join(__dirname, "public")));
 
 // app.get("/", function (req, res) {
 //   console.log(req);
@@ -12,23 +12,21 @@ app.use(express.static(path.join(__dirname,"public")))
 
 app.post("/api/v1/quiz", function (req, res) {
   const answer = req.body.answer;
-  if(answer === "2" || answer === "２" ){
-    // res.send("<h1>正解！</h1>")
-    res.redirect("/correct.html")
-  }else{
-    // res.send("<h1>不正解！</h1>");
-    res.redirect("/wrong.html");
+  if (answer === "2" || answer === "２") {
+    res.send("正解！");
+  } else {
+    res.send("不正解！");
   }
 });
 
 app.get("/api/v1/users", function (req, res) {
   res.send({
     name: "Mike",
-    age: 30
-    });
+    age: 30,
+  });
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, function()  {
-  console.log("I am running!");
+app.listen(PORT, function () {
+  console.log(`I am running on ${PORT}!`);
 });
